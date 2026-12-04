@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>竖版短视频通用构图</title>
+<style>
+  :root { font: 15px/1.5 system-ui, sans-serif; color: #202d31; background: #f5f5f0; }
+  body { margin: 24px auto; width: min(1320px, calc(100% - 32px)); }
+  h1 { margin: 0; font-size: 26px; }
+  h2 { margin: 0 0 8px; font-size: 15px; }
+  p { margin: 6px 0 0; }
+  .common-crop { display: grid; grid-template-columns: minmax(130px, 192px) minmax(0, 1fr); align-items: center; gap: 22px; padding: 16px; margin: 16px 0 22px; border: 1px solid #cedad1; border-radius: 8px; }
+  .common-crop p + p { margin-top: 10px; }
+  .common-crop svg text { font-size: 68px; }
+  @media (max-width: 520px) { .common-crop { grid-template-columns: 1fr; } .common-crop svg { max-width: 165px; } }
+  svg { display: block; width: 100%; border-radius: 4px; }
+  svg text { font: 53px system-ui, sans-serif; font-weight: 650; text-anchor: middle; dominant-baseline: central; }
+</style>
+</head>
+<body>
+<h1>竖版短视频通用构图</h1>
+<section class="common-crop" aria-labelledby="common-crop-title">
+  <svg viewBox="0 0 1080 1920" role="img" aria-label="1080 × 1920 竖版原片。紫色为两侧裁切，方格为顶部、右侧互动和底部信息的可能遮挡">
+    <defs>
+      <pattern id="source-trim" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="60" height="60" fill="#e7d7ef"/>
+        <path d="M0 0V60" stroke="#895ca2" stroke-width="16"/>
+      </pattern>
+    </defs>
+    <rect width="1080" height="1920" fill="#dfefe4"/>
+    <rect width="67" height="1920" fill="url(#source-trim)"/>
+    <rect x="1013" width="67" height="1920" fill="url(#source-trim)"/>
+    <rect x="67" width="946" height="210" fill="url(#grid-overlay)"/>
+    <rect x="860" y="720" width="153" height="1200" fill="url(#grid-overlay)"/>
+    <rect x="67" y="1420" width="946" height="500" fill="url(#grid-translucent)"/>
+    <path d="M67 0V1920M1013 0V1920" stroke="#1d8155" stroke-width="9"/>
+    <text x="540" y="105" fill="#593318">顶部 210 px</text>
+    <text x="937" y="1060" transform="rotate(-90 937 1060)" fill="#593318">右侧互动</text>
+    <text x="540" y="1660" fill="#633046">底部 500 px</text>
+  </svg>
+  <div>
+    <h2 id="common-crop-title">通用示意 · 9:16 原片的裁切与遮挡</h2>
+    <p><strong>紫色斜纹为可能裁切：</strong>1080 × 1920 px 原片的左右各 67 px，中间几何可见宽度为 946 px。按样本最窄的已确认窗口 1264 × 2561 px 居中铺满并向内取整。</p>
+    <p><strong>方格为可能遮挡：</strong>顶部状态栏和导航 y = 0–210；右侧互动 x = 860–1013、y = 720–1920；底部文案、相关搜索和叠加进度条 y = 1420–1920。互动区与底部区重叠的部分由粉色标示。</p>
+    <p><strong>绿色是可视条件最佳的区域：</strong>原片 x = 67–1013、y = 210–720，及 x = 67–860、y = 720–1420。标题、字幕、数字和操作反馈优先完整落在绿色区内。</p>
+    <p><strong>方格内可视程度不同：</strong>不透明图标和实底控件覆盖的位置几乎不可见；控件间隙和半透明层仍可能看见背景，可读性不稳定。窗口外的导航或评论栏属于 App 界面，不提供视频可用面积。</p>
+    <p>区块按样本合并，坐标和可视状态见<a href="geometry.json">独立 JSON</a>。不同入口的控件和缩放可能变化。</p>
+  </div>
+</section>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+  <defs>
+    <pattern id="grid-overlay" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="#f5d6b5"/>
+      <path d="M100 0H0V100" fill="none" stroke="#b37542" stroke-width="5"/>
+    </pattern>
+    <pattern id="grid-translucent" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="#f2d6e0"/>
+      <path d="M100 0H0V100" fill="none" stroke="#a15671" stroke-width="5"/>
+    </pattern>
+  </defs>
+</svg>
+</body>
+</html>

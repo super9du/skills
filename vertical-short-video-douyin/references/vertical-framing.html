@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>抖音竖屏播放区域</title>
+<style>
+  :root { font: 15px/1.5 system-ui, sans-serif; color: #202d31; background: #f5f5f0; }
+  body { margin: 24px auto; width: min(1320px, calc(100% - 32px)); }
+  h1 { margin: 0; font-size: 26px; }
+  h2 { margin: 0 0 8px; font-size: 15px; }
+  p { margin: 6px 0 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 12px 0; padding: 0; list-style: none; font-size: 13px; }
+  .legend li::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 5px; background: var(--color); }
+  .samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 16px; max-width: 900px; }
+  article { min-width: 0; }
+  article p { font-size: 13px; }
+  svg { display: block; width: 100%; border-radius: 4px; }
+  svg rect[class] { stroke-width: 6; }
+  svg text { font: 53px system-ui, sans-serif; font-weight: 650; text-anchor: middle; dominant-baseline: central; }
+  svg text.dark, svg text.side { fill: #273330; paint-order: stroke; stroke: #fff7ed; stroke-width: 12px; stroke-linejoin: round; }
+  svg text.light { fill: #eef6ff; }
+  svg text.side { text-anchor: end; font-size: 48px; }
+  .leader { stroke: #8a5c39; stroke-width: 6; }
+  svg rect.uncertain { stroke-dasharray: 15 9; }
+  .edge { stroke: #24ad77; stroke-width: 9; }
+  .approximate { stroke-dasharray: 25 14; }
+</style>
+</head>
+<body>
+<h1>抖音竖屏播放区域</h1>
+<p>原图为 1264 × 2800 px，坐标原点在左上。图中标注宽 × 高。<a href="geometry.json">独立 JSON</a> 中的 <code>platform</code> 记录合并区块和主要可视区，<code>samples</code> 记录单图读数。</p>
+<ul class="legend">
+  <li style="--color:#e9f2eb">浅绿 · 视频窗口内可视较好</li>
+  <li style="--color:#d1813b">方格 · 图标位置可能不可见，空隙可见</li>
+  <li style="--color:#b64466">粉色方格 · 半透明叠加，底图对比度降低</li>
+  <li style="--color:#527bc0">窗口外 · 界面可见，视频内容无效</li>
+  <li style="--color:#758786">边界未确认</li>
+  <li style="--color:#24ad77">窗口边界 · 虚线为估计或样本间变化</li>
+</ul>
+<div class="samples" style="max-width:310px">
+<article>
+  <h2>抖音</h2>
+  <svg viewBox="0 0 1264 2800" role="img" aria-label="抖音竖屏遮挡区">
+    <rect width="1264" height="2800" fill="#111c26"/>
+    <rect width="1264" height="2550" fill="#e9f2eb"/>
+    <rect class="uncertain" x="0" y="0" width="1264" height="151" fill="url(#unknown)" stroke="#758786"><title>状态栏 · 1264 × 151 px</title></rect>
+    <rect class="overlay" x="0" y="151" width="1264" height="124" fill="url(#grid-overlay)" stroke="#d1813b"><title>App 导航 · 1264 × 124 px</title></rect>
+    <rect class="overlay" x="1068" y="1045" width="174" height="1488" fill="url(#grid-overlay)" stroke="#d1813b"><title>互动区 · 174 × 1488 px</title></rect>
+    <rect class="overlay" x="0" y="1897" width="1068" height="636" fill="url(#grid-overlay)" stroke="#d1813b"><title>底部信息 · 1068 × 636 px</title></rect>
+    <rect class="translucent" x="0" y="2533" width="1264" height="17" fill="url(#grid-translucent)" stroke="#b64466"><title>进度条 · 1264 × 17 px</title></rect>
+    <rect class="outside" x="0" y="2550" width="1264" height="250" fill="#293e58" stroke="#527bc0"><title>底部导航 · 1264 × 250 px</title></rect>
+    <path class="edge approximate" d="M0 2398H1264"/>
+    <path class="edge" d="M0 2550H1264"/>
+    <text class="dark" x="632.0" y="75.5">状态栏 · 1264 × 151 px</text>
+    <text class="dark" x="632.0" y="213.0">App 导航 · 1264 × 124 px</text>
+    <path class="leader" d="M1045 1789.0H1068"/>
+    <text class="side" x="1036" y="1789.0">互动区 · 174 × 1488 px</text>
+    <text class="dark" x="534.0" y="2215.0">底部信息 · 1068 × 636 px</text>
+    <text class="light" x="632.0" y="2675.0">底部导航 · 1264 × 250 px</text>
+  </svg>
+  <p>推荐页（图 2–3）。状态栏是否压在画面上随样本变化。虚线 y = 2398 是合集样本的下缘，合集在窗口外；精选样本画面可延伸到 y = 2550。</p>
+</article>
+</div>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+  <defs>
+    <pattern id="grid-overlay" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="#f5d6b5"/>
+      <path d="M100 0H0V100" fill="none" stroke="#b37542" stroke-width="5"/>
+    </pattern>
+    <pattern id="grid-translucent" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="#f2d6e0"/>
+      <path d="M100 0H0V100" fill="none" stroke="#a15671" stroke-width="5"/>
+    </pattern>
+    <pattern id="unknown" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="9" height="32" fill="#758786" fill-opacity=".35"/>
+    </pattern>
+  </defs>
+</svg>
+</body>
+</html>

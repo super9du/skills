@@ -1,0 +1,211 @@
+{
+  "visibility": {
+    "best": "窗口内且避开标出的裁切与遮挡范围，优先承载关键信息。",
+    "partial": "仍有视频像素可见。控件间隙或半透明底色可能露出背景，文字和读数的可读性不稳定。",
+    "opaque": "只指实际不透明图标、文字笔画和实底控件已覆盖的像素，不能承载视频信息。区块外接框不代表整块不透明。",
+    "cropped": "源视频像素在该缩放条件下越出播放窗口，画面不可见。",
+    "outside": "界面可见但位于视频窗口之外，对视频内容无效。此类控件不叠加遮挡，也不单独产生避让边距。",
+    "uncertain": "单张截图无法确认边界或覆盖关系。"
+  },
+  "units": "screenshot px",
+  "origin": "top-left",
+  "screenshotWidth": 1264,
+  "screenshotHeight": 2800,
+  "boxConvention": "x/y 是左上角，width/height 是宽高。状态栏、App 导航和底部信息是连续构图参考带，包含控件间空隙；右侧互动按控件外接范围合并。",
+  "criticalContentRule": "avoid 标记需要避开关键信息的区块，背景和装饰可进入。check target playback 需实测，no restriction from overlay 表示该区在视频窗口之外。",
+  "layerDefinitions": {
+    "overlay": "局部叠加",
+    "translucent": "半透明叠加",
+    "outside": "窗口外",
+    "uncertain": "窗口边界未确认"
+  },
+  "measurement": "截图边界按原图像素读数。状态栏统一使用 y=151 作为参考分界，取自图 2 的黑区下缘；其他样本沿用该参考线。App 导航下沿包含可见控件并向外取整。整带尺寸用于构图，不等同 App 原生布局尺寸。",
+  "labels": {
+    "statusBar": "状态栏",
+    "appNav": "App 导航",
+    "interactionArea": "互动区",
+    "bottomInfo": "底部信息",
+    "searchArea": "相关搜索",
+    "progress": "进度条",
+    "fixedCommentBar": "底部评论区",
+    "fixedInteractionBar": "底部评论与互动区",
+    "fixedCollectionBar": "合集与进度区",
+    "fixedAppBar": "底部导航"
+  },
+  "platform": {
+    "platform": "小红书",
+    "screenshots": [
+      4,
+      5
+    ],
+    "videoBottoms": [
+      2561
+    ],
+    "regions": [
+      {
+        "id": "statusBar",
+        "layer": "overlay",
+        "criticalContent": "avoid",
+        "x": 0,
+        "y": 0,
+        "width": 1264,
+        "height": 151
+      },
+      {
+        "id": "appNav",
+        "layer": "overlay",
+        "criticalContent": "avoid",
+        "x": 0,
+        "y": 151,
+        "width": 1264,
+        "height": 124
+      },
+      {
+        "id": "bottomInfo",
+        "layer": "overlay",
+        "criticalContent": "avoid",
+        "x": 0,
+        "y": 2062,
+        "width": 1264,
+        "height": 366
+      },
+      {
+        "id": "searchArea",
+        "layer": "translucent",
+        "criticalContent": "avoid",
+        "x": 0,
+        "y": 2428,
+        "width": 1264,
+        "height": 133
+      },
+      {
+        "id": "fixedInteractionBar",
+        "layer": "outside",
+        "criticalContent": "no restriction from overlay",
+        "x": 0,
+        "y": 2561,
+        "width": 1264,
+        "height": 239
+      }
+    ],
+    "bestContentZones": [
+      {
+        "x": 0,
+        "y": 275,
+        "width": 1264,
+        "height": 1787
+      }
+    ],
+    "bestContentZonesBasis": "样本窗口像素坐标，按合并遮挡框得到的主要可视区；源视频裁切以原片映射或通用模型为准。"
+  },
+  "samples": [
+    {
+      "screenshot": 4,
+      "entry": "小红书 · 笔记详情（共创）",
+      "videoTop": 0,
+      "videoBottom": 2561,
+      "note": "画面延伸到顶部。相关搜索半透明条从 y = 2428 开始，底部互动栏从 y = 2561 开始。",
+      "regions": [
+        {
+          "id": "statusBar",
+          "layer": "overlay",
+          "criticalContent": "avoid",
+          "x": 0,
+          "y": 0,
+          "width": 1264,
+          "height": 151
+        },
+        {
+          "id": "appNav",
+          "layer": "overlay",
+          "criticalContent": "avoid",
+          "x": 0,
+          "y": 151,
+          "width": 1264,
+          "height": 124
+        },
+        {
+          "id": "bottomInfo",
+          "layer": "overlay",
+          "criticalContent": "avoid",
+          "x": 0,
+          "y": 2062,
+          "width": 1264,
+          "height": 366
+        },
+        {
+          "id": "searchArea",
+          "layer": "translucent",
+          "criticalContent": "avoid",
+          "x": 0,
+          "y": 2428,
+          "width": 1264,
+          "height": 133
+        },
+        {
+          "id": "fixedInteractionBar",
+          "layer": "outside",
+          "criticalContent": "no restriction from overlay",
+          "x": 0,
+          "y": 2561,
+          "width": 1264,
+          "height": 239
+        }
+      ]
+    },
+    {
+      "screenshot": 5,
+      "entry": "小红书 · 笔记详情（声明）",
+      "videoTop": 0,
+      "videoBottom": 2561,
+      "note": "下缘与图 4 一致；作者、声明和文案的位置按这一帧单独测量。",
+      "regions": [
+        {
+          "id": "statusBar",
+          "layer": "overlay",
+          "criticalContent": "avoid",
+          "x": 0,
+          "y": 0,
+          "width": 1264,
+          "height": 151
+        },
+        {
+          "id": "appNav",
+          "layer": "overlay",
+          "criticalContent": "avoid",
+          "x": 0,
+          "y": 151,
+          "width": 1264,
+          "height": 124
+        },
+        {
+          "id": "bottomInfo",
+          "layer": "overlay",
+          "criticalContent": "avoid",
+          "x": 0,
+          "y": 2083,
+          "width": 1264,
+          "height": 345
+        },
+        {
+          "id": "searchArea",
+          "layer": "translucent",
+          "criticalContent": "avoid",
+          "x": 0,
+          "y": 2428,
+          "width": 1264,
+          "height": 133
+        },
+        {
+          "id": "fixedInteractionBar",
+          "layer": "outside",
+          "criticalContent": "no restriction from overlay",
+          "x": 0,
+          "y": 2561,
+          "width": 1264,
+          "height": 239
+        }
+      ]
+    }
+  ]
+}

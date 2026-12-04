@@ -1,0 +1,74 @@
+{
+  "visibility": {
+    "best": "窗口内且避开标出的裁切与遮挡范围，优先承载关键信息。",
+    "partial": "仍有视频像素可见。控件间隙或半透明底色可能露出背景，文字和读数的可读性不稳定。",
+    "opaque": "只指实际不透明图标、文字笔画和实底控件已覆盖的像素，不能承载视频信息。区块外接框不代表整块不透明。",
+    "cropped": "源视频像素在该缩放条件下越出播放窗口，画面不可见。",
+    "outside": "界面可见但位于视频窗口之外，对视频内容无效。此类控件不叠加遮挡，也不单独产生避让边距。",
+    "uncertain": "单张截图无法确认边界或覆盖关系。"
+  },
+  "commonCenterCover": {
+    "units": "source video px",
+    "source": {
+      "width": 1080,
+      "height": 1920
+    },
+    "narrowestConfirmedSampleViewport": {
+      "width": 1264,
+      "height": 2561
+    },
+    "assumption": "居中等比铺满。按样本窗口把控件框反算到原片，排除窗口外控件；边界不确定的样本按假定区间的两端取范围。每类遮挡取外接矩形并向外取整到 10 px，再截到裁切后可见范围。",
+    "possibleTrimLeft": {
+      "x": 0,
+      "y": 0,
+      "width": 67,
+      "height": 1920
+    },
+    "visibleAfterCrop": {
+      "x": 67,
+      "y": 0,
+      "width": 946,
+      "height": 1920
+    },
+    "possibleTrimRight": {
+      "x": 1013,
+      "y": 0,
+      "width": 67,
+      "height": 1920
+    },
+    "possibleOverlays": {
+      "topStatusAndNav": {
+        "x": 67,
+        "y": 0,
+        "width": 946,
+        "height": 210
+      },
+      "rightInteraction": {
+        "x": 860,
+        "y": 720,
+        "width": 153,
+        "height": 1200
+      },
+      "bottomInfoSearchAndProgress": {
+        "x": 67,
+        "y": 1420,
+        "width": 946,
+        "height": 500
+      }
+    },
+    "bestContentZones": [
+      {
+        "x": 67,
+        "y": 210,
+        "width": 946,
+        "height": 510
+      },
+      {
+        "x": 67,
+        "y": 720,
+        "width": 793,
+        "height": 700
+      }
+    ]
+  }
+}
