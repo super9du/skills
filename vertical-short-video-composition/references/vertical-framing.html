@@ -21,29 +21,34 @@
 <body>
 <h1>竖版短视频通用构图</h1>
 <section class="common-crop" aria-labelledby="common-crop-title">
-  <svg viewBox="0 0 1080 1920" role="img" aria-label="1080 × 1920 竖版原片。紫色为两侧裁切，方格为顶部、右侧互动和底部信息的可能遮挡">
+  <svg viewBox="0 0 1080 1920" role="img" aria-label="1080 × 1920 竖版原片。紫色为两侧裁切，浅蓝为裁切后每侧 48 px 留白参考，方格为顶部和底部遮挡，右侧虚线为局部互动提示">
     <defs>
       <pattern id="source-trim" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
         <rect width="60" height="60" fill="#e7d7ef"/>
         <path d="M0 0V60" stroke="#895ca2" stroke-width="16"/>
       </pattern>
     </defs>
-    <rect width="1080" height="1920" fill="#dfefe4"/>
+    <rect width="1080" height="1920" fill="#edf2ee"/>
+    <path d="M115 210H965V720H860V1420H115Z" fill="#dfefe4"/>
+    <rect x="67" y="210" width="48" height="1210" fill="#cee2ee"/>
+    <rect x="965" y="210" width="48" height="1210" fill="#cee2ee"/>
     <rect width="67" height="1920" fill="url(#source-trim)"/>
     <rect x="1013" width="67" height="1920" fill="url(#source-trim)"/>
     <rect x="67" width="946" height="210" fill="url(#grid-overlay)"/>
-    <rect x="860" y="720" width="153" height="1200" fill="url(#grid-overlay)"/>
+    <rect x="860" y="720" width="153" height="1200" fill="none" stroke="#36716c" stroke-width="9" stroke-dasharray="24 18"/>
     <rect x="67" y="1420" width="946" height="500" fill="url(#grid-translucent)"/>
     <path d="M67 0V1920M1013 0V1920" stroke="#1d8155" stroke-width="9"/>
     <text x="540" y="105" fill="#593318">顶部 210 px</text>
-    <text x="937" y="1060" transform="rotate(-90 937 1060)" fill="#593318">右侧互动</text>
+    <text x="937" y="1060" transform="rotate(-90 937 1060)" fill="#285c58">互动提示</text>
     <text x="540" y="1660" fill="#633046">底部 500 px</text>
   </svg>
   <div>
     <h2 id="common-crop-title">通用示意 · 9:16 原片的裁切与遮挡</h2>
     <p><strong>紫色斜纹为可能裁切：</strong>1080 × 1920 px 原片的左右各 67 px，中间几何可见宽度为 946 px。按样本最窄的已确认窗口 1264 × 2561 px 居中铺满并向内取整。</p>
-    <p><strong>方格为可能遮挡：</strong>顶部状态栏和导航 y = 0–210；右侧互动 x = 860–1013、y = 720–1920；底部文案、相关搜索和叠加进度条 y = 1420–1920。互动区与底部区重叠的部分由粉色标示。</p>
-    <p><strong>绿色是可视条件最佳的区域：</strong>原片 x = 67–1013、y = 210–720，及 x = 67–860、y = 720–1420。标题、字幕、数字和操作反馈优先完整落在绿色区内。</p>
+    <p><strong>浅蓝为裁切后留白：</strong>从两侧可见边缘各再留 48 px，约为可见宽度的 5%。关键内容的外接边界留在 x = 115–965 内。浅蓝区域可延续背景或主体。</p>
+    <p><strong>方格为可能遮挡：</strong>顶部状态栏和导航 y = 0–210；底部文案、相关搜索和叠加进度条 y = 1420–1920。</p>
+    <p><strong>右侧虚线为局部互动提示：</strong>x = 860–1013、y = 720–1920。背景和主体可以自然延伸。只有标题、字幕、读数和操作反馈可能被实际按钮盖住时才需移位。</p>
+    <p><strong>绿色是可视条件最佳的区域：</strong>原片 x = 115–965、y = 210–720，及 x = 115–860、y = 720–1420。标题、字幕、数字和操作反馈优先完整落在绿色区内。</p>
     <p><strong>方格内可视程度不同：</strong>不透明图标和实底控件覆盖的位置几乎不可见；控件间隙和半透明层仍可能看见背景，可读性不稳定。窗口外的导航或评论栏属于 App 界面，不提供视频可用面积。</p>
     <p>区块按样本合并，坐标和可视状态见<a href="geometry.json">独立 JSON</a>。不同入口的控件和缩放可能变化。</p>
   </div>

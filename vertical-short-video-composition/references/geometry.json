@@ -5,7 +5,9 @@
     "opaque": "只指实际不透明图标、文字笔画和实底控件已覆盖的像素，不能承载视频信息。区块外接框不代表整块不透明。",
     "cropped": "源视频像素在该缩放条件下越出播放窗口，画面不可见。",
     "outside": "界面可见但位于视频窗口之外，对视频内容无效。此类控件不叠加遮挡，也不单独产生避让边距。",
-    "uncertain": "单张截图无法确认边界或覆盖关系。"
+    "uncertain": "单张截图无法确认边界或覆盖关系。",
+    "interactionHint": "互动框只提示控件可能出现的位置，主体和背景可自然延伸。标题、字幕、关键读数和操作反馈仅需避开实际会遮住它们的控件。",
+    "postCropSideMargin": "裁切后可见边缘内侧的构图留白参考。背景、主体或装饰可以延伸，关键文字、读数和操作反馈的完整外接框位于内侧。"
   },
   "commonCenterCover": {
     "units": "source video px",
@@ -47,7 +49,8 @@
         "x": 860,
         "y": 720,
         "width": 153,
-        "height": 1200
+        "height": 1200,
+        "criticalContent": "check actual overlap"
       },
       "bottomInfoSearchAndProgress": {
         "x": 67,
@@ -58,17 +61,36 @@
     },
     "bestContentZones": [
       {
-        "x": 67,
+        "x": 115,
         "y": 210,
-        "width": 946,
+        "width": 850,
         "height": 510
       },
       {
-        "x": 67,
+        "x": 115,
         "y": 720,
-        "width": 793,
+        "width": 745,
         "height": 700
       }
-    ]
+    ],
+    "postCropSideMargins": {
+      "basis": "约占估算可见宽度的 5%，是视觉留白，与预计裁切宽度分开计算。",
+      "left": {
+        "x": 67,
+        "y": 0,
+        "width": 48,
+        "height": 1920
+      },
+      "right": {
+        "x": 965,
+        "y": 0,
+        "width": 48,
+        "height": 1920
+      },
+      "keyContentHorizontalBounds": {
+        "left": 115,
+        "right": 965
+      }
+    }
   }
 }

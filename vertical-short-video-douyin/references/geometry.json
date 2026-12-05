@@ -12,7 +12,7 @@
   "screenshotWidth": 1264,
   "screenshotHeight": 2800,
   "boxConvention": "x/y 是左上角，width/height 是宽高。状态栏、App 导航和底部信息是连续构图参考带，包含控件间空隙；右侧互动按控件外接范围合并。",
-  "criticalContentRule": "avoid 标记需要避开关键信息的区块，背景和装饰可进入。check target playback 需实测，no restriction from overlay 表示该区在视频窗口之外。",
+  "criticalContentRule": "avoid 标记需要避开关键信息的区块，背景和装饰可进入。check target playback 需实测，no restriction from overlay 表示该区在视频窗口之外。 check actual overlap 表示可以照常构图，仅当实际控件遮住关键文字、读数或操作反馈时才调整。",
   "layerDefinitions": {
     "overlay": "局部叠加",
     "translucent": "半透明叠加",
@@ -64,7 +64,7 @@
       {
         "id": "interactionArea",
         "layer": "overlay",
-        "criticalContent": "avoid",
+        "criticalContent": "check actual overlap",
         "x": 1068,
         "y": 1045,
         "width": 174,
@@ -143,7 +143,7 @@
         {
           "id": "interactionArea",
           "layer": "overlay",
-          "criticalContent": "avoid",
+          "criticalContent": "check actual overlap",
           "x": 1068,
           "y": 1045,
           "width": 171,
@@ -206,7 +206,7 @@
         {
           "id": "interactionArea",
           "layer": "overlay",
-          "criticalContent": "avoid",
+          "criticalContent": "check actual overlap",
           "x": 1070,
           "y": 1169,
           "width": 172,
