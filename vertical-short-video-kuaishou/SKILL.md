@@ -7,7 +7,7 @@ description: 快手发现页的竖版短视频可视区域参考。用于判断�
 
 [发现页区域图](references/vertical-framing.html) · [平台与样本坐标 JSON](references/geometry.json)
 
-坐标单位为 1264 × 2800 截图像素，原点在左上角。原片尺寸与换算见[通用区域参考](../vertical-short-video-composition/SKILL.md)。
+坐标单位为 1264 × 2800 截图像素，原点在左上角。原片尺寸与换算见[通用区域参考](../short-video-platform-composition/SKILL.md)。
 
 | 可视状态 | 区域 |
 |---|---|

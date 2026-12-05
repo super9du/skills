@@ -7,7 +7,7 @@ description: 小红书竖版视频笔记的可视区域参考。用于判断详�
 
 [笔记详情区域图](references/vertical-framing.html) · [平台与样本坐标 JSON](references/geometry.json)
 
-坐标单位为 1264 × 2800 截图像素，原点在左上角。原片尺寸与换算见[通用区域参考](../vertical-short-video-composition/SKILL.md)。
+坐标单位为 1264 × 2800 截图像素，原点在左上角。原片尺寸与换算见[通用区域参考](../short-video-platform-composition/SKILL.md)。
 
 | 可视状态 | 区域 |
 |---|---|

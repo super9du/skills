@@ -1,9 +1,9 @@
 ---
-name: vertical-short-video-composition
+name: short-video-platform-composition
 description: 9:16 竖版短视频的通用可视区域参考。用于判断构图、模板或成片中的关键内容是否可能被裁切或遮挡，以及哪些区域具有最佳可视条件。
 ---
 
-# 竖版短视频通用构图
+# 短视频平台构图
 
 [通用示意图](references/vertical-framing.html#common-crop-title) · [区域坐标 JSON](references/geometry.json)
 
